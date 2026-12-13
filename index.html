@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartPath AI - visualisasi algoritma pencarian rute A* dan BFS.">
+  <title>SmartPath AI | Intelligent Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">SP</div>
+      <div>
+        <p class="eyebrow">INTELLIGENT SEARCH LAB</p>
+        <h1>SmartPath <span>AI</span></h1>
+      </div>
+      <div class="topbar-tag">A* PATHFINDING · BFS</div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">VISUALISASI ALGORITMA</p>
+        <h2>Temukan jalur paling efisien.</h2>
+        <p class="muted">Atur hambatan pada grid, lalu jalankan algoritma pencarian untuk melihat bagaimana sistem menemukan rute dari titik awal menuju tujuan.</p>
+      </div>
+      <div class="legend">
+        <span><i class="swatch start"></i> Start</span>
+        <span><i class="swatch goal"></i> Goal</span>
+        <span><i class="swatch wall"></i> Obstacle</span>
+        <span><i class="swatch visited"></i> Dikunjungi</span>
+        <span><i class="swatch path"></i> Jalur</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="board-panel panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ENVIRONMENT</p><h3>Peta pencarian <span id="grid-size">12 × 12</span></h3></div>
+          <span class="live-indicator">● SIAP</span>
+        </div>
+        <div id="grid" class="grid" role="grid" aria-label="Grid pencarian jalur"></div>
+        <p class="hint">Klik sel kosong untuk menambah/menghapus obstacle. Titik Start dan Goal tidak dapat ditimpa.</p>
+      </div>
+
+      <aside class="control-panel panel">
+        <p class="eyebrow">CONTROL CENTER</p>
+        <h3>Pengaturan pencarian</h3>
+        <label for="algorithm">Algoritma</label>
+        <select id="algorithm">
+          <option value="astar">A* Search (utama)</option>
+          <option value="bfs">Breadth-First Search</option>
+        </select>
+        <div class="button-stack">
+          <button id="run-btn" class="btn btn-primary">▶ Jalankan pencarian</button>
+          <button id="compare-btn" class="btn btn-secondary">⇄ Bandingkan A* vs BFS</button>
+          <button id="random-btn" class="btn btn-ghost">▦ Buat obstacle acak</button>
+          <button id="clear-btn" class="btn btn-ghost">↺ Reset peta</button>
+        </div>
+        <div class="divider"></div>
+        <div class="algorithm-note">
+          <strong id="method-title">A* Search</strong>
+          <p id="method-description">Memilih node berdasarkan nilai f(n) = g(n) + h(n), dengan heuristik Manhattan Distance.</p>
+        </div>
+        <div id="status" class="status" aria-live="polite">Atur obstacle atau langsung jalankan pencarian.</div>
+      </aside>
+    </section>
+
+    <section class="results">
+      <div class="section-heading"><div><p class="eyebrow">PERFORMANCE</p><h3>Hasil pencarian</h3></div><span class="muted small">Metrik dihitung dari proses pencarian aktual</span></div>
+      <div class="metric-grid">
+        <article class="metric-card"><span>Jarak / langkah</span><strong id="metric-cost">—</strong><small>Jumlah langkah pada jalur</small></article>
+        <article class="metric-card"><span>Node dikunjungi</span><strong id="metric-visited">—</strong><small>Node yang diekspansi</small></article>
+        <article class="metric-card"><span>Waktu komputasi</span><strong id="metric-time">—</strong><small>Milidetik (ms)</small></article>
+        <article class="metric-card"><span>Status</span><strong id="metric-status">Belum ada</strong><small>Hasil pencarian</small></article>
+      </div>
+      <div id="comparison" class="comparison panel hidden">
+        <div class="panel-heading"><div><p class="eyebrow">SIDE-BY-SIDE ANALYSIS</p><h3>Perbandingan algoritma</h3></div></div>
+        <div id="comparison-content"></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>SmartPath AI · Proyek UAS Kecerdasan Buatan</span>
+      <span>A* Search & BFS · JavaScript</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
